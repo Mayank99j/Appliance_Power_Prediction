@@ -1,0 +1,27 @@
+split,model,train_R2,test_R2,test_RMSE,test_MAE,notebook,R2_gap
+chrono,"Ridge, hour one-hot",0.2082,0.1436,84.2484,48.5922,04,0.0646
+chrono,"Lasso, hour one-hot",0.2231,0.1379,84.5264,48.6216,04,0.0852
+chrono,"OLS, hour one-hot",0.2403,0.1357,84.6344,47.0299,04,0.1046
+chrono,"Random Forest (tuned, time+lights)",0.2454,0.1345,84.6951,43.6956,07,0.1109
+chrono,"OLS, PCA (95% variance) + lights + time",0.1731,0.1171,85.5443,49.5945,05,0.056
+chrono,"OLS, Time + lights only (no sensors)",0.1556,0.1152,85.6348,47.1405,05,0.0404
+chrono,"Random Forest (tuned, time)",0.1671,0.1069,86.034,47.1002,07,0.0602
+chrono,"OLS, base features",0.1729,0.0924,86.7329,52.0141,03,0.0805
+chrono,Dummy (predict mean),0.0,-0.0003,91.0534,52.6849,03,0.0003
+chrono,"Decision Tree (tuned, base+time)",0.1594,-0.2532,101.9156,70.8402,06,0.4126
+chrono,"Random Forest (tuned, base+time)",0.3937,-0.5588,113.6618,90.1831,06,0.9525
+chrono,"Random Forest (default, base+time)",0.9469,-4.5608,214.6804,170.9241,06,5.5077
+chrono,"Decision Tree (default, base+time)",1.0,-5.0742,224.3733,151.3504,06,6.0742
+random,"Random Forest (tuned, base+time)",0.9423,0.6013,63.1675,29.7384,06,0.341
+random,"Random Forest (default, base+time)",0.9387,0.5644,66.0229,30.9629,06,0.3743
+random,"Decision Tree (tuned, base+time)",0.5174,0.3092,83.1437,41.2467,06,0.2082
+random,"Ridge, hour one-hot",0.2288,0.2275,87.9259,50.6265,04,0.0013
+random,"OLS, hour one-hot",0.2288,0.2274,87.9295,50.659,04,0.0014
+random,"Lasso, hour one-hot",0.2288,0.2274,87.929,50.6566,04,0.0014
+random,"Random Forest (tuned, time+lights)",0.2325,0.2038,89.2611,49.3248,07,0.0287
+random,"Random Forest (tuned, time)",0.1994,0.1732,90.9611,50.7623,07,0.0262
+random,"OLS, base features",0.1634,0.1694,91.1717,52.5471,03,-0.006
+random,"OLS, PCA (95% variance) + lights + time",0.164,0.1622,91.5642,54.6891,05,0.0018
+random,"OLS, Time + lights only (no sensors)",0.15,0.1508,92.1834,54.43,05,-0.0008
+random,"Decision Tree (default, base+time)",1.0,0.1116,94.2905,38.5812,06,0.8884
+random,Dummy (predict mean),0.0,-0.0002,100.0436,59.8672,03,0.0002

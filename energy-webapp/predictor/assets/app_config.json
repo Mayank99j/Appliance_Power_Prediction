@@ -1,0 +1,579 @@
+{
+  "model_name": "Ridge + hour one-hot (NB04)",
+  "pipeline_description": "StandardScaler followed by Ridge Regression with alpha=3162.28 fitted on 49 features.",
+  "features": [
+    "lights",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "RH_1",
+    "RH_2",
+    "RH_3",
+    "RH_4",
+    "RH_5",
+    "RH_6",
+    "RH_7",
+    "RH_8",
+    "RH_9",
+    "T_out",
+    "Press_mm_hg",
+    "RH_out",
+    "Windspeed",
+    "Visibility",
+    "Tdewpoint",
+    "h_1",
+    "h_2",
+    "h_3",
+    "h_4",
+    "h_5",
+    "h_6",
+    "h_7",
+    "h_8",
+    "h_9",
+    "h_10",
+    "h_11",
+    "h_12",
+    "h_13",
+    "h_14",
+    "h_15",
+    "h_16",
+    "h_17",
+    "h_18",
+    "h_19",
+    "h_20",
+    "h_21",
+    "h_22",
+    "h_23",
+    "is_weekend"
+  ],
+  "base_columns": [
+    "lights",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "RH_1",
+    "RH_2",
+    "RH_3",
+    "RH_4",
+    "RH_5",
+    "RH_6",
+    "RH_7",
+    "RH_8",
+    "RH_9",
+    "T_out",
+    "Press_mm_hg",
+    "RH_out",
+    "Windspeed",
+    "Visibility",
+    "Tdewpoint"
+  ],
+  "contract_columns": [
+    "date",
+    "lights",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "RH_1",
+    "RH_2",
+    "RH_3",
+    "RH_4",
+    "RH_5",
+    "RH_6",
+    "RH_7",
+    "RH_8",
+    "RH_9",
+    "T_out",
+    "Press_mm_hg",
+    "RH_out",
+    "Windspeed",
+    "Visibility",
+    "Tdewpoint",
+    "Appliances"
+  ],
+  "training_ranges": {
+    "lights": {
+      "min": 0.0,
+      "max": 70.0
+    },
+    "T1": {
+      "min": 16.79,
+      "max": 24.1
+    },
+    "T2": {
+      "min": 16.1,
+      "max": 24.6
+    },
+    "T3": {
+      "min": 17.2,
+      "max": 27.6
+    },
+    "T4": {
+      "min": 15.1,
+      "max": 23.76
+    },
+    "T5": {
+      "min": 15.33,
+      "max": 22.97
+    },
+    "T6": {
+      "min": -6.07,
+      "max": 21.29
+    },
+    "T7": {
+      "min": 15.39,
+      "max": 23.57
+    },
+    "T8": {
+      "min": 16.31,
+      "max": 25.2
+    },
+    "T9": {
+      "min": 14.89,
+      "max": 23.84
+    },
+    "RH_1": {
+      "min": 27.73,
+      "max": 63.36
+    },
+    "RH_2": {
+      "min": 25.76,
+      "max": 56.03
+    },
+    "RH_3": {
+      "min": 32.63,
+      "max": 50.16
+    },
+    "RH_4": {
+      "min": 27.66,
+      "max": 51.09
+    },
+    "RH_5": {
+      "min": 35.36,
+      "max": 96.32
+    },
+    "RH_6": {
+      "min": 1.0,
+      "max": 99.9
+    },
+    "RH_7": {
+      "min": 23.2,
+      "max": 51.4
+    },
+    "RH_8": {
+      "min": 29.6,
+      "max": 58.78
+    },
+    "RH_9": {
+      "min": 29.17,
+      "max": 53.33
+    },
+    "T_out": {
+      "min": -5.0,
+      "max": 19.7
+    },
+    "Press_mm_hg": {
+      "min": 729.3,
+      "max": 772.3
+    },
+    "RH_out": {
+      "min": 31.0,
+      "max": 100.0
+    },
+    "Windspeed": {
+      "min": 0.0,
+      "max": 14.0
+    },
+    "Visibility": {
+      "min": 1.0,
+      "max": 66.0
+    },
+    "Tdewpoint": {
+      "min": -6.6,
+      "max": 11.4
+    }
+  },
+  "training_mean": 98.02444894856853,
+  "windows": {
+    "train": {
+      "start": "2016-01-11 17:00:00",
+      "end": "2016-04-30 08:10:00",
+      "rows": 15788
+    },
+    "test": {
+      "start": "2016-04-30 08:20:00",
+      "end": "2016-05-27 18:00:00",
+      "rows": 3947
+    },
+    "total_rows": 19735,
+    "interval": "10-minute"
+  },
+  "reference_metrics": {
+    "model": {
+      "name": "Ridge + hour one-hot (NB04)",
+      "R2": 0.1436,
+      "RMSE": 84.2484,
+      "MAE": 48.5922
+    },
+    "dummy": {
+      "name": "Dummy (predict training mean)",
+      "R2": -0.0003,
+      "RMSE": 91.05,
+      "MAE": 52.68
+    }
+  },
+  "selection_rule": "Selected for lowest 5-fold forward-chaining chronological cross-validation RMSE (94.07 Wh) among models that generalize to future periods without temporal data leakage.",
+  "limitations": [
+    "Covers 4.5 months only (January 11 to May 27, 2016, single Belgian household).",
+    "Test period (May) is substantially warmer than the training window; out-of-range sensor inputs extrapolate linearly.",
+    "The lights feature is an internal sub-metered load rather than an exterior environmental input.",
+    "Cannot predict individual appliance run spikes (e.g. washing machines or dishwashers), predicting only typical diurnal base load.",
+    "Overall R\u00b2 is ~0.14 on unseen future data; 86% of short-term variance is unobserved."
+  ],
+  "future_scope": [
+    "Incorporate weather forecast horizons and occupant presence sensors.",
+    "Train on multiple years of multi-home data to capture annual seasonality.",
+    "Hybrid architecture: Ridge for diurnal base load + classification model for discretionary spike detection."
+  ],
+  "leakage_table": {
+    "comment": "Leakage comparison from Notebook 07 showing data leakage in shuffled vs honest chronological splits.",
+    "rows": [
+      {
+        "model": "Random Forest (base + time)",
+        "random_rows_r2": 0.601,
+        "whole_days_r2": 0.001,
+        "future_r2": -0.559
+      },
+      {
+        "model": "Ridge (hour one-hot)",
+        "random_rows_r2": 0.227,
+        "whole_days_r2": 0.226,
+        "future_r2": 0.144
+      }
+    ]
+  },
+  "workflow_table": [
+    {
+      "notebook": "01_data_cleaning",
+      "title": "Data Ingestion & Cleaning",
+      "result": "Verified 19,735 rows with 0 missing values; validated 10-minute regularity and sensor physical ranges."
+    },
+    {
+      "notebook": "02_eda",
+      "title": "Exploratory Data Analysis",
+      "result": "Revealed strong diurnal/hourly usage patterns, high correlation among room temperatures, and heavy right-skewed spikes."
+    },
+    {
+      "notebook": "03_baseline_models",
+      "title": "Baseline Linear Models",
+      "result": "Established baseline OLS (test RMSE 91.05 Wh) and demonstrated high residual autocorrelation."
+    },
+    {
+      "notebook": "04_feature_engineering",
+      "title": "Feature Engineering & Regularization",
+      "result": "Engineered hour one-hot encodings and cyclical features; Ridge + hour one-hot achieved best chrono CV RMSE (94.07 Wh)."
+    },
+    {
+      "notebook": "05_dimensionality_reduction",
+      "title": "PCA & Clustering",
+      "result": "Extracted 4 principal components capturing 95% variance; confirmed room sensors cluster into thermal zones."
+    },
+    {
+      "notebook": "06_tree_models",
+      "title": "Decision Trees & Random Forests",
+      "result": "Tree models showed massive overfitting under random split (R\u00b2 0.94 -> -0.56 under chronological split)."
+    },
+    {
+      "notebook": "07_model_evaluation",
+      "title": "Model Evaluation & Leakage Analysis",
+      "result": "Diagnosed severe temporal autocorrelation leakage in shuffled splits; selected Ridge + hour one-hot as robust production model."
+    }
+  ],
+  "figures": [
+    {
+      "filename": "02_target_distribution.png",
+      "url": "/static/predictor/img/02_target_distribution.png",
+      "caption": "Right-skewed target distribution showing typical base load around 50 Wh with heavy usage spikes reaching 1080 Wh."
+    },
+    {
+      "filename": "02_time_patterns.png",
+      "url": "/static/predictor/img/02_time_patterns.png",
+      "caption": "Diurnal energy profile by hour of day and day of week, highlighting morning and evening appliance consumption peaks."
+    },
+    {
+      "filename": "02_corr_heatmap.png",
+      "url": "/static/predictor/img/02_corr_heatmap.png",
+      "caption": "Correlation matrix across sensor readings showing strong collinearity among indoor temperature measurements."
+    },
+    {
+      "filename": "03_baseline_diagnostics.png",
+      "url": "/static/predictor/img/03_baseline_diagnostics.png",
+      "caption": "Diagnostic residual plots for baseline linear regression revealing persistent autocorrelation and heteroskedasticity."
+    },
+    {
+      "filename": "04_harmonics_check.png",
+      "url": "/static/predictor/img/04_harmonics_check.png",
+      "caption": "Fourier harmonic analysis comparing continuous trigonometric hour cycles with discrete one-hot encodings."
+    },
+    {
+      "filename": "05_pca_scree.png",
+      "url": "/static/predictor/img/05_pca_scree.png",
+      "caption": "Scree plot of cumulative explained variance, showing 4 principal components account for over 95% of sensor variance."
+    },
+    {
+      "filename": "05_kmeans_clusters.png",
+      "url": "/static/predictor/img/05_kmeans_clusters.png",
+      "caption": "K-Means cluster profiles mapping household thermal microclimates across distinct operating states."
+    },
+    {
+      "filename": "07_model_comparison.png",
+      "url": "/static/predictor/img/07_model_comparison.png",
+      "caption": "Comparison of cross-validation and test RMSE across candidate models under random vs chronological splitting."
+    },
+    {
+      "filename": "07_leakage_test.png",
+      "url": "/static/predictor/img/07_leakage_test.png",
+      "caption": "Leakage test demonstrating severe performance degradation when moving from random shuffled splits to chronological splits."
+    },
+    {
+      "filename": "07_final_model_plots.png",
+      "url": "/static/predictor/img/07_final_model_plots.png",
+      "caption": "Final Ridge regression diagnostic plots: actual vs predicted timeseries, residual distribution, and hour coefficients."
+    }
+  ],
+  "data_dictionary": {
+    "date": {
+      "column": "date",
+      "meaning": "Timestamp of 10-minute sensor observation window",
+      "unit": "YYYY-MM-DD HH:MM:SS",
+      "required": true,
+      "train_min": null,
+      "train_max": null
+    },
+    "lights": {
+      "column": "lights",
+      "meaning": "Sub-metered energy consumption of light fixtures throughout the house",
+      "unit": "Wh",
+      "required": true,
+      "train_min": 0.0,
+      "train_max": 70.0
+    },
+    "T1": {
+      "column": "T1",
+      "meaning": "Kitchen temperature",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": 16.79,
+      "train_max": 24.1
+    },
+    "T2": {
+      "column": "T2",
+      "meaning": "Living room temperature",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": 16.1,
+      "train_max": 24.6
+    },
+    "T3": {
+      "column": "T3",
+      "meaning": "Laundry room temperature",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": 17.2,
+      "train_max": 27.6
+    },
+    "T4": {
+      "column": "T4",
+      "meaning": "Office room temperature",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": 15.1,
+      "train_max": 23.76
+    },
+    "T5": {
+      "column": "T5",
+      "meaning": "Bathroom temperature",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": 15.33,
+      "train_max": 22.97
+    },
+    "T6": {
+      "column": "T6",
+      "meaning": "Outside building temperature (north side)",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": -6.07,
+      "train_max": 21.29
+    },
+    "T7": {
+      "column": "T7",
+      "meaning": "Ironing room temperature",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": 15.39,
+      "train_max": 23.57
+    },
+    "T8": {
+      "column": "T8",
+      "meaning": "Teenager room temperature",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": 16.31,
+      "train_max": 25.2
+    },
+    "T9": {
+      "column": "T9",
+      "meaning": "Parents room temperature",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": 14.89,
+      "train_max": 23.84
+    },
+    "RH_1": {
+      "column": "RH_1",
+      "meaning": "Kitchen relative humidity",
+      "unit": "%",
+      "required": true,
+      "train_min": 27.73,
+      "train_max": 63.36
+    },
+    "RH_2": {
+      "column": "RH_2",
+      "meaning": "Living room relative humidity",
+      "unit": "%",
+      "required": true,
+      "train_min": 25.76,
+      "train_max": 56.03
+    },
+    "RH_3": {
+      "column": "RH_3",
+      "meaning": "Laundry room relative humidity",
+      "unit": "%",
+      "required": true,
+      "train_min": 32.63,
+      "train_max": 50.16
+    },
+    "RH_4": {
+      "column": "RH_4",
+      "meaning": "Office room relative humidity",
+      "unit": "%",
+      "required": true,
+      "train_min": 27.66,
+      "train_max": 51.09
+    },
+    "RH_5": {
+      "column": "RH_5",
+      "meaning": "Bathroom relative humidity",
+      "unit": "%",
+      "required": true,
+      "train_min": 35.36,
+      "train_max": 96.32
+    },
+    "RH_6": {
+      "column": "RH_6",
+      "meaning": "Outside building relative humidity (north side)",
+      "unit": "%",
+      "required": true,
+      "train_min": 1.0,
+      "train_max": 99.9
+    },
+    "RH_7": {
+      "column": "RH_7",
+      "meaning": "Ironing room relative humidity",
+      "unit": "%",
+      "required": true,
+      "train_min": 23.2,
+      "train_max": 51.4
+    },
+    "RH_8": {
+      "column": "RH_8",
+      "meaning": "Teenager room relative humidity",
+      "unit": "%",
+      "required": true,
+      "train_min": 29.6,
+      "train_max": 58.78
+    },
+    "RH_9": {
+      "column": "RH_9",
+      "meaning": "Parents room relative humidity",
+      "unit": "%",
+      "required": true,
+      "train_min": 29.17,
+      "train_max": 53.33
+    },
+    "T_out": {
+      "column": "T_out",
+      "meaning": "Exterior ambient temperature (Chievres weather station)",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": -5.0,
+      "train_max": 19.7
+    },
+    "Press_mm_hg": {
+      "column": "Press_mm_hg",
+      "meaning": "Barometric pressure (Chievres weather station)",
+      "unit": "mm Hg",
+      "required": true,
+      "train_min": 729.3,
+      "train_max": 772.3
+    },
+    "RH_out": {
+      "column": "RH_out",
+      "meaning": "Exterior relative humidity (Chievres weather station)",
+      "unit": "%",
+      "required": true,
+      "train_min": 31.0,
+      "train_max": 100.0
+    },
+    "Windspeed": {
+      "column": "Windspeed",
+      "meaning": "Wind speed (Chievres weather station)",
+      "unit": "m/s",
+      "required": true,
+      "train_min": 0.0,
+      "train_max": 14.0
+    },
+    "Visibility": {
+      "column": "Visibility",
+      "meaning": "Visual visibility range (Chievres weather station)",
+      "unit": "km",
+      "required": true,
+      "train_min": 1.0,
+      "train_max": 66.0
+    },
+    "Tdewpoint": {
+      "column": "Tdewpoint",
+      "meaning": "Dew point temperature (Chievres weather station)",
+      "unit": "\u00b0C",
+      "required": true,
+      "train_min": -6.6,
+      "train_max": 11.4
+    },
+    "Appliances": {
+      "column": "Appliances",
+      "meaning": "Total household appliances energy consumption (actual target)",
+      "unit": "Wh",
+      "required": false,
+      "train_min": null,
+      "train_max": null
+    }
+  }
+}

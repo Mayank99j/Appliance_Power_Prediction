@@ -1,0 +1,24 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+
+# SQLite databases
+*.sqlite3
+db.sqlite3
+
+# Collected static files
+staticfiles/
+
+# Test artifacts and screenshots
+screenshots/
+.pytest_cache/
+.coverage
+htmlcov/

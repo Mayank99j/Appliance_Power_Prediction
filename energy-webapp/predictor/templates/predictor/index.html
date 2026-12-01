@@ -1,0 +1,590 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appliance Energy Predictor</title>
+  
+  <!-- Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="{% static 'predictor/css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'predictor/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'predictor/css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'predictor/css/components.css' %}">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Graphite Sidebar -->
+    <aside class="sidebar" aria-label="Main Navigation">
+      <div>
+        <div class="sidebar-header">
+          <div class="logo-icon" aria-hidden="true">⚡</div>
+          <div class="logo-text">Appliance<br>Energy</div>
+        </div>
+
+        <nav>
+          <ul class="nav-list" role="tablist">
+            <li>
+              <a href="#predict" class="nav-link active" id="nav-predict" role="tab" aria-selected="true" aria-controls="screen-predict">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <span>Predict</span>
+              </a>
+            </li>
+            <li>
+              <a href="#data-guide" class="nav-link" id="nav-data-guide" role="tab" aria-selected="false" aria-controls="screen-data-guide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>Data guide</span>
+              </a>
+            </li>
+            <li>
+              <a href="#model-card" class="nav-link" id="nav-model-card" role="tab" aria-selected="false" aria-controls="screen-model-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Model card</span>
+              </a>
+            </li>
+            <li>
+              <a href="#insights" class="nav-link" id="nav-insights" role="tab" aria-selected="false" aria-controls="screen-insights">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Project insights</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="mini-model-card">
+          <div class="mini-model-tag">Final Model</div>
+          <div class="mini-model-title">Ridge + hour one-hot</div>
+          <div class="mini-model-desc">Trained 11 Jan to 30 Apr 2016. Tested on the later, warmer period.</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Body -->
+    <main class="main-wrapper" id="main-content">
+      
+      <!-- SCREEN 1: PREDICT -->
+      <section id="screen-predict" class="screen-view active-screen" role="tabpanel" aria-labelledby="nav-predict">
+        <header class="page-header">
+          <div class="page-header-text">
+            <div class="step-label">Step 1 of 3 · Upload</div>
+            <h1>Predict appliance energy use</h1>
+            <p class="subtitle">Upload a CSV of house sensor and weather readings. Get a prediction in Wh for every 10-minute row.</p>
+          </div>
+          <div class="status-pill" id="health-status-pill" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="health-status-text">Model loaded and ready</span>
+          </div>
+        </header>
+
+        <!-- Upload Grid -->
+        <div class="grid-upload">
+          <!-- Dropzone -->
+          <div class="dropzone" id="upload-dropzone" tabindex="0" role="region" aria-label="CSV file drop zone">
+            <input type="file" id="file-input" accept=".csv,text/csv" class="sr-only" aria-label="Upload CSV file">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 16 12 12 8 16"></polyline>
+                <line x1="12" y1="12" x2="12" y2="21"></line>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+                <polyline points="16 16 12 12 8 16"></polyline>
+              </svg>
+            </div>
+            <div class="dropzone-title">Drop your CSV here</div>
+            <div class="dropzone-sub">or choose a file · up to 20,000 rows · .csv only</div>
+            <button type="button" class="btn btn-primary" id="btn-choose-file">Choose file</button>
+          </div>
+
+          <!-- Format Card -->
+          <div class="card card-graphite format-card">
+            <div>
+              <div class="format-card-title">Not sure about the format?</div>
+              <div class="format-card-desc">The template shows every required column with 3 example rows.</div>
+              <div class="format-actions">
+                <button type="button" class="btn btn-primary" id="btn-download-template">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download template.csv</span>
+                </button>
+                <button type="button" class="btn btn-outline-dark" id="btn-try-sample">Try the sample file (3,947 rows)</button>
+              </div>
+            </div>
+            <div class="format-footer">
+              <div><strong>Required:</strong> date + 25 sensor and weather columns.</div>
+              <div><strong>Optional:</strong> Appliances (actual Wh) to see accuracy.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spinner Loading Overlay -->
+        <div class="loading-overlay" id="loading-spinner" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Processing file and computing predictions...</span>
+        </div>
+
+        <!-- Fatal Error Alert Box -->
+        <div id="fatal-alert-box" class="alert-fatal" style="display:none;" role="alert">
+          <div class="alert-fatal-title">Upload Failed</div>
+          <ul id="fatal-error-list" style="margin-left:20px;"></ul>
+        </div>
+
+        <!-- Validation Summary Bar -->
+        <div class="validation-bar" id="validation-bar" style="display:none;" aria-live="polite">
+          <span class="validation-title">Validation</span>
+          <div id="validation-chips" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+        <!-- RESULTS CONTAINER -->
+        <div id="results-container" style="display:none;">
+          <!-- 4 Summary Cards -->
+          <div class="grid-summary">
+            <div class="card summary-card">
+              <div class="summary-label">Rows predicted</div>
+              <div class="summary-value" id="val-rows-predicted">-</div>
+            </div>
+            <div class="card summary-card">
+              <div class="summary-label">Mean prediction</div>
+              <div class="summary-value">
+                <span id="val-mean-prediction">-</span>
+                <span class="summary-unit">Wh</span>
+              </div>
+            </div>
+            <div class="card summary-card">
+              <div class="summary-label">Peak prediction</div>
+              <div class="summary-value">
+                <span id="val-peak-prediction">-</span>
+                <span class="summary-unit">Wh</span>
+              </div>
+            </div>
+            <div class="card card-yellow summary-card">
+              <div class="summary-label">Typical error band</div>
+              <div class="summary-value">
+                <span id="val-error-band">± 48.6</span>
+                <span class="summary-unit">Wh</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 Main Chart Cards -->
+          <div class="grid-2col">
+            <!-- Line Chart Card -->
+            <div class="card">
+              <div class="chart-header">
+                <div class="chart-title" id="timeseries-title">Actual vs predicted · first 3 days</div>
+                <div class="chart-legend" id="timeseries-legend">
+                  <span class="legend-item" id="legend-actual-item">
+                    <span class="legend-line legend-actual" aria-hidden="true"></span>
+                    <span>Actual</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-line legend-predicted" aria-hidden="true"></span>
+                    <span>Predicted</span>
+                  </span>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="chart-timeseries" aria-label="Actual versus predicted timeseries graph"></canvas>
+              </div>
+              <div class="chart-note">
+                <span aria-hidden="true">ⓘ</span>
+                <span>The model follows the typical daily level but misses sharp spikes. That is a known limit of this data.</span>
+              </div>
+            </div>
+
+            <!-- Bar Chart Card -->
+            <div class="card">
+              <div class="chart-header">
+                <div class="chart-title">Mean energy by hour of day</div>
+                <div class="chart-legend" id="hourly-legend">
+                  <span class="legend-item" id="legend-hourly-actual">
+                    <span class="legend-dot legend-actual" aria-hidden="true"></span>
+                    <span>Actual</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-dot legend-predicted" aria-hidden="true"></span>
+                    <span>Predicted</span>
+                  </span>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="chart-hourly" aria-label="Mean energy consumption by hour of day chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accuracy & Explanation Row -->
+          <div class="grid-2col">
+            <!-- Accuracy on your file (Graphite) -->
+            <div class="card card-graphite accuracy-panel" id="accuracy-card">
+              <div>
+                <div class="accuracy-title">Accuracy on your file</div>
+                <div class="accuracy-sub">Shown because your CSV includes Appliances.</div>
+                <table class="accuracy-table" aria-label="Model accuracy metrics comparison table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Metric</th>
+                      <th scope="col">This Model</th>
+                      <th scope="col">Dummy (Mean)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="accuracy-metric-name">R²</td>
+                      <td class="accuracy-model-val" id="metric-r2">-</td>
+                      <td class="accuracy-dummy-val" id="dummy-r2">-</td>
+                    </tr>
+                    <tr>
+                      <td class="accuracy-metric-name">RMSE (Wh)</td>
+                      <td class="accuracy-model-val" id="metric-rmse">-</td>
+                      <td class="accuracy-dummy-val" id="dummy-rmse">-</td>
+                    </tr>
+                    <tr>
+                      <td class="accuracy-metric-name">MAE (Wh)</td>
+                      <td class="accuracy-model-val" id="metric-mae">-</td>
+                      <td class="accuracy-dummy-val" id="dummy-mae">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Why this prediction? (White) -->
+            <div class="card" id="explain-card">
+              <div class="explain-header-row">
+                <div class="chart-title">Why this prediction?</div>
+                <div class="explain-tag" id="explain-selected-tag">Row 1 · 30 Apr 08:20</div>
+              </div>
+              <div class="explain-bars-container" id="explain-bars-container" aria-label="Feature contribution breakdown">
+                <!-- Dynamic horizontal contribution bars -->
+              </div>
+              <div class="explain-note">Yellow pushes the prediction up, graphite pulls it down (Wh).</div>
+            </div>
+          </div>
+
+          <!-- Predictions Table Card -->
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="table-header-row">
+              <div class="chart-title">Predictions</div>
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div class="search-input-wrap">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="text" id="table-search" class="search-input" placeholder="Search date or value" aria-label="Search predictions table">
+                </div>
+                <button type="button" class="btn btn-graphite" id="btn-download-results">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download results.csv</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="predictions-table" aria-label="Energy prediction details table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-sort="row">Row ↕</th>
+                    <th scope="col" data-sort="date">Date ↕</th>
+                    <th scope="col" data-sort="pred">Predicted (Wh) ↕</th>
+                    <th scope="col" data-sort="act" id="th-actual">Actual (Wh) ↕</th>
+                    <th scope="col" data-sort="err" id="th-error">Error ↕</th>
+                  </tr>
+                </thead>
+                <tbody id="predictions-tbody">
+                  <!-- Dynamic prediction rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <div id="table-pagination-info">Showing 1 to 10 of 3,947 · click a row to explain it</div>
+              <div class="pagination-controls">
+                <button type="button" class="btn btn-icon btn-graphite" id="btn-page-prev" aria-label="Previous page">‹</button>
+                <button type="button" class="btn btn-icon btn-graphite" id="btn-page-next" aria-label="Next page">›</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible More Charts Section -->
+          <div class="card card-sm" style="margin-bottom: var(--space-8);">
+            <button type="button" class="collapsible-trigger" id="btn-toggle-more-charts" aria-expanded="false" aria-controls="more-charts-body">
+              <span>Diagnostic Distribution Charts</span>
+              <span id="more-charts-arrow" aria-hidden="true">▼</span>
+            </button>
+            <div class="collapsible-content" id="more-charts-body">
+              <div class="grid-2col" style="margin-top:var(--space-4);">
+                <!-- Prediction Histogram -->
+                <div class="card card-sm">
+                  <div class="chart-title" style="margin-bottom:var(--space-3);">Prediction Distribution (Wh)</div>
+                  <div class="chart-container">
+                    <canvas id="chart-pred-hist" aria-label="Prediction value distribution histogram"></canvas>
+                  </div>
+                </div>
+                <!-- Residual Histogram (when actuals present) -->
+                <div class="card card-sm" id="card-residual-hist">
+                  <div class="chart-title" style="margin-bottom:var(--space-3);">Residual Distribution (Actual - Predicted)</div>
+                  <div class="chart-container">
+                    <canvas id="chart-res-hist" aria-label="Residual error distribution histogram"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scatter Plot (when actuals present) -->
+              <div class="card card-sm" id="card-scatter" style="margin-top:var(--space-4);">
+                <div class="chart-title" style="margin-bottom:var(--space-3);">Actual vs. Predicted Scatter (Sampled)</div>
+                <div class="chart-container" style="height: 280px;">
+                  <canvas id="chart-scatter" aria-label="Actual vs predicted scatter plot"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- End Results Container -->
+      </section>
+
+      <!-- SCREEN 2: DATA GUIDE -->
+      <section id="screen-data-guide" class="screen-view" role="tabpanel" aria-labelledby="nav-data-guide">
+        <header class="page-header">
+          <div class="page-header-text">
+            <h1>Data Guide & Contract</h1>
+            <p class="subtitle">Complete sensor specification, physical units, and training ranges for the Appliances Energy Prediction dataset.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-guide-download-template">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download template.csv</span>
+          </button>
+        </header>
+
+        <div class="card" style="margin-bottom: var(--space-6);">
+          <div class="chart-title" style="margin-bottom: var(--space-4);">CSV Upload Contract Rules</div>
+          <ul style="margin-left: 20px; line-height: 1.8; color: var(--color-graphite);">
+            <li><strong>Column Insensitivity:</strong> Column headers are matched ignoring case, whitespace, and underscores (e.g. <code>T_out</code>, <code>t out</code>, <code>TOUT</code>).</li>
+            <li><strong>Column Ordering:</strong> Columns may appear in any order. Extra columns (e.g. <code>rv1</code>, <code>rv2</code>) are safely ignored with a warning.</li>
+            <li><strong>Timestamp Parsing:</strong> <code>date</code> is parsed as standard ISO <code>YYYY-MM-DD HH:MM:SS</code>. Hour features (<code>h_1</code>..<code>h_23</code>) and <code>is_weekend</code> are derived automatically by the server.</li>
+            <li><strong>Limits:</strong> Maximum 20,000 rows per upload; maximum file size 5 MB.</li>
+            <li><strong>Physical Validation:</strong> Relative humidity (<code>RH_*</code>) must be within [0, 100]. Non-negative readings enforced for <code>Windspeed</code>, <code>Visibility</code>, and <code>lights</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="chart-title" style="margin-bottom: var(--space-4);">Data Dictionary</div>
+          <div class="table-responsive">
+            <table class="data-table" aria-label="Data dictionary table">
+              <thead>
+                <tr>
+                  <th scope="col">Column</th>
+                  <th scope="col">Meaning</th>
+                  <th scope="col">Unit</th>
+                  <th scope="col">Training Min</th>
+                  <th scope="col">Training Max</th>
+                  <th scope="col">Requirement</th>
+                </tr>
+              </thead>
+              <tbody id="data-dict-tbody">
+                <!-- Populated dynamically via api_meta -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: MODEL CARD -->
+      <section id="screen-model-card" class="screen-view" role="tabpanel" aria-labelledby="nav-model-card">
+        <header class="page-header">
+          <div class="page-header-text">
+            <h1>Model Card</h1>
+            <p class="subtitle">Architecture, feature groupings, evaluation methodology, and operational limitations of the production model.</p>
+          </div>
+        </header>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="chart-title" style="margin-bottom: var(--space-2);">Model Overview</div>
+            <p id="mc-pipeline-desc" style="margin-bottom: var(--space-4); color: var(--color-graphite);"></p>
+            <div style="margin-bottom: var(--space-3);"><strong>Selection Rule:</strong> <span id="mc-selection-rule"></span></div>
+            <div><strong>Feature Vector Size:</strong> 49 columns (25 base sensors + 23 hour one-hot + 1 weekend indicator).</div>
+          </div>
+
+          <div class="card card-graphite">
+            <div class="chart-title" style="color:var(--color-white); margin-bottom: var(--space-3);">Evaluation Windows</div>
+            <div style="line-height: 1.8; color: var(--color-light-dark);">
+              <div><strong>Training Split:</strong> <span id="mc-train-window">-</span></div>
+              <div><strong>Test Split:</strong> <span id="mc-test-window">-</span></div>
+              <div><strong>Chronological Split:</strong> 80% train / 20% test (cut at row 15,788).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: var(--space-6);">
+          <div class="chart-title" style="margin-bottom: var(--space-4);">Reference Test Metrics</div>
+          <table class="accuracy-table" style="color:var(--color-graphite);" aria-label="Reference model benchmark metrics">
+            <thead>
+              <tr>
+                <th scope="col" style="color:var(--color-muted);">Model Configuration</th>
+                <th scope="col" style="color:var(--color-muted);">R²</th>
+                <th scope="col" style="color:var(--color-muted);">RMSE (Wh)</th>
+                <th scope="col" style="color:var(--color-muted);">MAE (Wh)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700;">Ridge + hour one-hot (Production Model)</td>
+                <td style="font-family:var(--font-heading); font-weight:700; color:var(--color-graphite);">0.1436</td>
+                <td style="font-family:var(--font-heading); font-weight:700; color:var(--color-graphite);">84.25</td>
+                <td style="font-family:var(--font-heading); font-weight:700; color:var(--color-graphite);">48.59</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600; color:var(--color-muted);">Dummy Baseline (Always Predicts Train Mean 98.02 Wh)</td>
+                <td style="font-family:var(--font-heading); color:var(--color-muted);">-0.0003</td>
+                <td style="font-family:var(--font-heading); color:var(--color-muted);">91.05</td>
+                <td style="font-family:var(--font-heading); color:var(--color-muted);">52.69</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="chart-title" style="margin-bottom: var(--space-3);">Known Limitations & Caveats</div>
+            <ul id="mc-limitations-list" style="margin-left: 20px; line-height: 1.8; color: var(--color-graphite);"></ul>
+          </div>
+          <div class="card">
+            <div class="chart-title" style="margin-bottom: var(--space-3);">Future Recommendations</div>
+            <ul id="mc-future-list" style="margin-left: 20px; line-height: 1.8; color: var(--color-graphite);"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: PROJECT INSIGHTS -->
+      <section id="screen-insights" class="screen-view" role="tabpanel" aria-labelledby="nav-insights">
+        <header class="page-header">
+          <div class="page-header-text">
+            <h1>Machine Learning Project Insights</h1>
+            <p class="subtitle">Complete experimental analysis from exploratory data analysis to temporal leakage detection and model selection.</p>
+          </div>
+        </header>
+
+        <!-- Model Comparison Table with Split Toggle -->
+        <div class="card" style="margin-bottom: var(--space-6);">
+          <div class="table-header-row">
+            <div>
+              <div class="chart-title">Candidate Models Comparison</div>
+              <p style="font-size:0.8125rem; color:var(--color-muted);">Compare performance across random shuffled vs honest chronological splits.</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-toggle-chrono">Chronological Split</button>
+              <button type="button" class="btn btn-sm btn-graphite" id="btn-toggle-random">Random Split</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="table-comparison" aria-label="Model comparison benchmark table">
+              <thead>
+                <tr>
+                  <th scope="col">Model Name</th>
+                  <th scope="col">Split</th>
+                  <th scope="col">CV RMSE</th>
+                  <th scope="col">Train R²</th>
+                  <th scope="col">Test R²</th>
+                  <th scope="col">Test RMSE</th>
+                  <th scope="col">Test MAE</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Leakage Table -->
+        <div class="card card-graphite" style="margin-bottom: var(--space-6);">
+          <div class="chart-title" style="color:var(--color-white); margin-bottom: var(--space-2);">Temporal Data Leakage Diagnosis</div>
+          <p style="font-size:0.875rem; color:var(--color-light-dark); margin-bottom: var(--space-4);" id="leakage-comment"></p>
+          <div class="table-responsive">
+            <table class="accuracy-table" aria-label="Temporal leakage diagnosis table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Random Rows Split (R²)</th>
+                  <th scope="col">Whole Days Blocked (R²)</th>
+                  <th scope="col">Future Chronological (R²)</th>
+                </tr>
+              </thead>
+              <tbody id="leakage-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Workflow Summary Table -->
+        <div class="card" style="margin-bottom: var(--space-6);">
+          <div class="chart-title" style="margin-bottom: var(--space-4);">Notebook Workflow (01–07)</div>
+          <div class="table-responsive">
+            <table class="data-table" aria-label="Notebook experimentation workflow summary table">
+              <thead>
+                <tr>
+                  <th scope="col">Notebook</th>
+                  <th scope="col">Stage Title</th>
+                  <th scope="col">Key Result / Decision</th>
+                </tr>
+              </thead>
+              <tbody id="workflow-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Figures Gallery -->
+        <div class="card">
+          <div class="chart-title" style="margin-bottom: var(--space-4);">Key Analysis Figures</div>
+          <div id="figures-gallery" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap:24px;">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pinned Offline Vendor Library: Chart.js 4.4.1 -->
+  <script src="{% static 'predictor/vendor/chart.umd.min.js' %}"></script>
+  
+  <!-- Modular Vanilla JavaScript Application -->
+  <script type="module" src="{% static 'predictor/js/main.js' %}"></script>
+</body>
+</html>
