@@ -1,0 +1,5 @@
+split,model,cv_RMSE,best_params,train_R2,test_R2,R2_gap,test_RMSE,test_MAE
+chrono,Decision Tree (tuned),100.4015,"{'max_depth': 3, 'min_samples_leaf': 50}",0.1594,-0.2532,0.4126,101.9156,70.8402
+chrono,Random Forest (tuned),95.3626,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 20}",0.3937,-0.5588,0.9524,113.6618,90.1831
+random,Decision Tree (tuned),85.7491,"{'max_depth': 20, 'min_samples_leaf': 20}",0.5174,0.3092,0.2082,83.1437,41.2467
+random,Random Forest (tuned),69.0985,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 1}",0.9423,0.6013,0.341,63.1675,29.7384

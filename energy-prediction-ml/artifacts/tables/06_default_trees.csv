@@ -1,0 +1,9 @@
+split,features,model,train_R2,test_R2,R2_gap,test_RMSE,test_MAE
+random,base,Decision Tree (default),1.0,0.1551,0.8449,91.9529,38.6471
+random,base,Random Forest (default),0.9347,0.5426,0.3921,67.6525,31.9291
+random,base+time,Decision Tree (default),1.0,0.1116,0.8884,94.2905,38.5812
+random,base+time,Random Forest (default),0.9387,0.5644,0.3743,66.0229,30.9629
+chrono,base,Decision Tree (default),1.0,-7.5722,8.5722,266.5456,205.7841
+chrono,base,Random Forest (default),0.9426,-5.0959,6.0386,224.7735,197.593
+chrono,base+time,Decision Tree (default),1.0,-5.0742,6.0742,224.3733,151.3504
+chrono,base+time,Random Forest (default),0.9469,-4.5608,5.5077,214.6804,170.9241

@@ -1,0 +1,11 @@
+split,model,cv_RMSE,train_R2,test_R2,R2_gap,test_RMSE,test_MAE
+random,Ridge + hour one-hot (NB04),90.918,0.2288,0.2275,0.0013,87.9259,50.6265
+random,"Decision Tree, base+time (NB06)",85.7491,0.5174,0.3092,0.2082,83.1437,41.2467
+random,"Random Forest, base+time (NB06)",69.0985,0.9423,0.6013,0.341,63.1675,29.7384
+random,"Random Forest, time only (NB07)",93.4747,0.1994,0.1732,0.0262,90.9611,50.7623
+random,"Random Forest, time+lights (NB07)",91.5779,0.2325,0.2038,0.0287,89.2611,49.3248
+chrono,Ridge + hour one-hot (NB04),94.072,0.2082,0.1436,0.0646,84.2484,48.5922
+chrono,"Decision Tree, base+time (NB06)",100.4015,0.1594,-0.2532,0.4126,101.9156,70.8402
+chrono,"Random Forest, base+time (NB06)",95.3626,0.3937,-0.5588,0.9524,113.6618,90.1831
+chrono,"Random Forest, time only (NB07)",95.9248,0.1671,0.1069,0.0602,86.034,47.1002
+chrono,"Random Forest, time+lights (NB07)",96.004,0.2454,0.1345,0.1109,84.6951,43.6956

@@ -1,0 +1,9 @@
+check,result
+Rows,19735
+Columns,29
+Missing values,0
+Duplicate rows,0
+Time gaps != 10 min,0
+rv1 identical to rv2,True
+Target skew,3.39
+Target IQR outliers,2138

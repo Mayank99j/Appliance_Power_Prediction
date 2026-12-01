@@ -1,0 +1,11 @@
+split,model,inputs,train_R2,test_R2,test_RMSE,test_MAE,R2_gap
+random,F0: 25 base features,25,0.1634,0.1694,91.1717,52.5471,-0.0059
+random,F1: base + time features,32,0.2101,0.2091,88.9623,52.6246,0.0009
+random,PCA (95% variance) + lights + time,18,0.164,0.1622,91.5642,54.6891,0.0018
+random,PCA (5 components) + lights + time,13,0.1541,0.1525,92.0912,54.4425,0.0015
+random,Time + lights only (no sensors),8,0.15,0.1508,92.1834,54.43,-0.0008
+chrono,F0: 25 base features,25,0.1729,0.0924,86.7329,52.0141,0.0805
+chrono,F1: base + time features,32,0.2167,0.1537,83.7526,47.6793,0.0631
+chrono,PCA (95% variance) + lights + time,19,0.1731,0.1171,85.5443,49.5945,0.056
+chrono,PCA (5 components) + lights + time,13,0.1618,0.1005,86.3421,52.6245,0.0613
+chrono,Time + lights only (no sensors),8,0.1556,0.1152,85.6348,47.1405,0.0404

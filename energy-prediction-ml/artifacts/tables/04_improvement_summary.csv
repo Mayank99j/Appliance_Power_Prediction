@@ -1,0 +1,9 @@
+split,model,train_R2,test_R2,test_RMSE,test_MAE,test_R2_gain_vs_baseline
+random,"Baseline: OLS, base features",0.1634,0.1694,91.1717,52.5471,0.0
+random,OLS + F2_hour_onehot,0.2288,0.2274,87.9295,50.659,0.058
+random,Ridge + F2_hour_onehot,0.2288,0.2275,87.9259,50.6265,0.0581
+random,Ridge + F2_hour_onehot (log target),0.1771,0.1836,90.3873,41.958,0.0142
+chrono,"Baseline: OLS, base features",0.1729,0.0924,86.7329,52.0141,0.0
+chrono,OLS + F2_hour_onehot,0.2403,0.1357,84.6344,47.0299,0.0434
+chrono,Ridge + F2_hour_onehot,0.2082,0.1436,84.2484,48.5922,0.0513
+chrono,Ridge + F2_hour_onehot (log target),0.1593,0.1322,84.8096,39.6227,0.0398

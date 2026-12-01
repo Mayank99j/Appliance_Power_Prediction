@@ -1,0 +1,13 @@
+split,model,set,MSE,RMSE,MAE,R2
+random,Dummy (predict mean),train,10636.4284,103.1331,60.8424,0.0
+random,Dummy (predict mean),test,10008.7135,100.0436,59.8672,-0.0002
+random,Linear Regression,train,8897.9538,94.329,53.2174,0.1634
+random,Linear Regression,test,8312.2713,91.1717,52.5471,0.1694
+chrono,Dummy (predict mean),train,11065.9794,105.195,62.6821,0.0
+chrono,Dummy (predict mean),test,8290.728,91.0534,52.6849,-0.0003
+chrono,Linear Regression,train,9152.6874,95.6697,54.2892,0.1729
+chrono,Linear Regression,test,7522.6026,86.7329,52.0141,0.0924
+random,Linear Regression (log target),train,9486.8722,97.4006,45.0589,0.1081
+random,Linear Regression (log target),test,8929.3182,94.4951,44.4364,0.1077
+chrono,Linear Regression (log target),train,9785.022,98.9193,45.9758,0.1158
+chrono,Linear Regression (log target),test,7456.6196,86.3517,42.509,0.1003

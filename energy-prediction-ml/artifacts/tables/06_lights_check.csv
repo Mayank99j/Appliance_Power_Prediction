@@ -1,0 +1,5 @@
+split,version,train_R2,test_R2,R2_gap,test_RMSE,test_MAE
+random,with lights,0.9423,0.6013,0.341,63.1675,29.7384
+random,without lights,0.9451,0.6305,0.3146,60.809,28.4137
+chrono,with lights,0.3937,-0.5588,0.9524,113.6618,90.1831
+chrono,without lights,0.3624,-0.517,0.8794,112.13,90.2103
